@@ -9,7 +9,12 @@ fs.mkdirSync(out, { recursive: true });
 for (const file of ['index.html']) {
   fs.copyFileSync(path.join(root, file), path.join(out, file));
 }
-fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
+const assetsDir = path.join(root, 'assets');
+if (fs.existsSync(assetsDir)) {
+  fs.cpSync(assetsDir, path.join(out, 'assets'), { recursive: true });
+} else {
+  console.warn('No assets/ directory found; continuing without optional assets.');
+}
 
 const url = process.env.SUPABASE_URL || '';
 const anonKey = process.env.SUPABASE_ANON_KEY || '';
