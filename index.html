@@ -33,8 +33,6 @@ $('#saveProfile').onclick=async()=>{profile={owner:$('#editOwner').value||'Ami',
 $('#logout').onclick=async()=>{if(supa)await supa.auth.signOut();user=null;$('#app').classList.add('hidden');$('#auth').classList.remove('hidden');toast('Déconnexion réussie')};
 let outside=false;function geo(out){outside=out;$('#geoStatus').textContent=out?'⚠️ '+profile.pet+' est sorti du périmètre !':'✅ '+profile.pet+' est dans le périmètre';$('#pin').style.left=out?'78%':'50%';$('#pin').style.top=out?'70%':'48%';$('#distance').textContent=out?'210 m':'28 m';$('#simulateExit').disabled=out;$('#simulateReturn').disabled=!out;if(out){events.unshift([new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),'⚠️ Sortie du périmètre de sécurité','alert']);render()}}
 $('#simulateExit').onclick=()=>geo(true);$('#simulateReturn').onclick=()=>geo(false);$('#radius').oninput=e=>$('#radiusLabel').textContent=e.target.value;
-$('#takePhoto').onclick=()=>{events.unshift([new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),'📷 Photo simulée enregistrée','media']);render();toast('Photo de démonstration enregistrée')};
-let recording=false,paused=false;$('#toggleVideo').onclick=()=>{recording=!recording;$('#toggleVideo').textContent=recording?'⏹ Arrêter vidéo':'🎥 Démarrer vidéo';toast(recording?'Enregistrement simulé démarré':'Vidéo simulée enregistrée')};$('#pauseCamera').onclick=()=>{paused=!paused;$('#cameraView').style.filter=paused?'grayscale(1)':'';$('#liveState').textContent=paused?'⏸ PAUSE':'● LIVE SIMULÉ'};
 
 /* Prototype caméra Pet Co : signalisation WebRTC via Supabase Realtime. */
 let petCameraChannel=null,petCameraPeer=null,petCameraStream=null,petCameraRole=null,petCameraRoom=null,petCameraPendingIce=[];
